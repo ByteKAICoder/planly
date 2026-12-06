@@ -17,25 +17,47 @@ def init_db(db_path):
             description TEXT DEFAULT '',
             due_date TEXT,
             priority TEXT NOT NULL DEFAULT 'medium',
+            category TEXT NOT NULL DEFAULT 'personal',
             completed INTEGER NOT NULL DEFAULT 0,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
 
+    # Добавляем категорию в старую базу, если её ещё нет.
+    columns = [
+        row["name"]
+        for row in connection.execute(
+            "PRAGMA table_info(tasks)"
+        ).fetchall()
+    ]
+
+    if "category" not in columns:
+        connection.execute("""
+            ALTER TABLE tasks
+            ADD COLUMN category TEXT NOT NULL DEFAULT 'personal'
+        """)
+
     connection.commit()
     connection.close()
 
 
-def create_task(db_path, title, description="", due_date=None,
-                priority="medium"):
+def create_task(
+    db_path,
+    title,
+    description="",
+    due_date=None,
+    priority="medium",
+    category="personal"
+):
     connection = get_db_connection(db_path)
 
     cursor = connection.execute(
         """
-        INSERT INTO tasks (title, description, due_date, priority)
-        VALUES (?, ?, ?, ?)
+        INSERT INTO tasks
+        (title, description, due_date, priority, category)
+        VALUES (?, ?, ?, ?, ?)
         """,
-        (title, description, due_date, priority)
+        (title, description, due_date, priority, category)
     )
 
     connection.commit()
@@ -49,11 +71,64 @@ def get_tasks(db_path):
     connection = get_db_connection(db_path)
 
     tasks = connection.execute(
-        "SELECT * FROM tasks ORDER BY completed, due_date, id DESC"
+        """
+        SELECT * FROM tasks
+        ORDER BY completed, due_date, id DESC
+        """
     ).fetchall()
 
     connection.close()
     return tasks
+
+
+def get_task(db_path, task_id):
+    connection = get_db_connection(db_path)
+
+    task = connection.execute(
+        "SELECT * FROM tasks WHERE id = ?",
+        (task_id,)
+    ).fetchone()
+
+    connection.close()
+    return task
+
+
+def update_task(
+    db_path,
+    task_id,
+    title,
+    description,
+    due_date,
+    priority,
+    category
+):
+    connection = get_db_connection(db_path)
+
+    cursor = connection.execute(
+        """
+        UPDATE tasks
+        SET title = ?,
+            description = ?,
+            due_date = ?,
+            priority = ?,
+            category = ?
+        WHERE id = ?
+        """,
+        (
+            title,
+            description,
+            due_date,
+            priority,
+            category,
+            task_id
+        )
+    )
+
+    connection.commit()
+    updated = cursor.rowcount > 0
+    connection.close()
+
+    return updated
 
 
 def complete_task(db_path, task_id):
@@ -101,6 +176,6 @@ def get_task_stats(db_path):
 
     return {
         "total": stats["total"],
-        "completed": stats["completed"],
-        "pending": stats["pending"]
+        "completed": stats["completed"] or 0,
+        "pending": stats["pending"] or 0
     }
