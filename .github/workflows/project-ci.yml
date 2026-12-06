@@ -1,0 +1,46 @@
+name: Project CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-report:
+    name: Выполнение сценария Planly
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установка зависимостей
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Запуск сценария Planly
+        run: |
+          python scripts/generate_report.py
+
+      - name: Загрузка отчёта
+        uses: actions/upload-artifact@v4
+        with:
+          name: planly-daily-plan-report
+          path: reports/daily_plan_report.json
+          if-no-files-found: error
+          retention-days: 30
