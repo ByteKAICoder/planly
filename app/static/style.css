@@ -1,0 +1,316 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f5f5fa;
+    color: #292943;
+    padding: 35px 20px;
+}
+
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.header h1 {
+    font-size: 32px;
+    color: #6754d8;
+}
+
+.header h1 span {
+    color: #f0ad55;
+}
+
+.header p {
+    color: #85849a;
+    margin-top: 5px;
+}
+
+.date {
+    color: #77758d;
+    font-size: 14px;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: #85849a;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    box-shadow: 0 3px 15px rgba(40, 35, 90, 0.04);
+}
+
+.stat-card span {
+    display: block;
+    font-size: 13px;
+    color: #85849a;
+    margin-bottom: 10px;
+}
+
+.stat-card strong {
+    font-size: 28px;
+    color: #6754d8;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 15px rgba(40, 35, 90, 0.04);
+}
+
+.panel h2 {
+    font-size: 19px;
+    margin-bottom: 20px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #e6e5ef;
+    border-radius: 10px;
+    margin-bottom: 13px;
+    font: inherit;
+    background: #fcfcff;
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    margin-bottom: 7px;
+    color: #77758d;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.add-button {
+    width: 100%;
+    padding: 14px;
+    background: #6754d8;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-button:hover {
+    background: #5442c0;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.task-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px;
+    border: 1px solid #eeedf4;
+    border-radius: 12px;
+}
+
+.task-info h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+.task-info p {
+    color: #85849a;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.task-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12px;
+    color: #85849a;
+}
+
+.priority {
+    font-weight: 600;
+}
+
+.priority.high {
+    color: #e05e68;
+}
+
+.priority.medium {
+    color: #d99a37;
+}
+
+.priority.low {
+    color: #4aab86;
+}
+
+.completed h3 {
+    text-decoration: line-through;
+    color: #aaa;
+}
+
+.task-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.task-actions button {
+    border: none;
+    cursor: pointer;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+}
+
+.complete-button {
+    background: #e4f6ed;
+    color: #29956a;
+}
+
+.delete-button {
+    background: #fff0f0;
+    color: #df6262;
+}
+
+.done-label {
+    color: #29956a;
+    font-size: 12px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 25px;
+    color: #85849a;
+}
+
+.empty-state span {
+    font-size: 35px;
+}
+
+.empty-state p {
+    margin-top: 10px;
+}
+
+.empty-text {
+    color: #85849a;
+    font-size: 14px;
+}
+
+.plan-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0eff5;
+}
+
+.plan-item span {
+    color: #6754d8;
+    font-size: 20px;
+}
+
+.plan-item strong,
+.plan-item small {
+    display: block;
+}
+
+.plan-item small {
+    margin-top: 5px;
+    color: #85849a;
+}
+
+.message {
+    padding: 12px;
+    margin-bottom: 15px;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.message.success {
+    background: #e4f6ed;
+    color: #25865e;
+}
+
+.message.error {
+    background: #fff0f0;
+    color: #c64b4b;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #aaa;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .stats {
+        gap: 8px;
+    }
+
+    .stat-card {
+        padding: 14px 10px;
+    }
+
+    .stat-card strong {
+        font-size: 23px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+}

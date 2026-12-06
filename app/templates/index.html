@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planly — мой планировщик</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div>
+            <h1>Planly <span>✦</span></h1>
+            <p>Твой день под контролем</p>
+        </div>
+        <div class="date">
+            {{ now_date }}
+        </div>
+    </header>
+
+    <section class="welcome">
+        <h2>Привет! 👋</h2>
+        <p>Давай сделаем сегодняшний день продуктивным.</p>
+    </section>
+
+    <section class="stats">
+        <div class="stat-card">
+            <span>Всего задач</span>
+            <strong>{{ stats.total }}</strong>
+        </div>
+        <div class="stat-card">
+            <span>Выполнено</span>
+            <strong>{{ stats.completed }}</strong>
+        </div>
+        <div class="stat-card">
+            <span>Осталось</span>
+            <strong>{{ stats.pending }}</strong>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Добавить задачу</h2>
+
+        <form action="{{ url_for('main.add_task') }}" method="POST">
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Название задачи"
+                maxlength="120"
+                required
+            >
+
+            <textarea
+                name="description"
+                placeholder="Описание (необязательно)"
+                maxlength="1000"
+            ></textarea>
+
+            <div class="form-row">
+                <div>
+                    <label>Дата выполнения</label>
+                    <input type="date" name="due_date">
+                </div>
+
+                <div>
+                    <label>Приоритет</label>
+                    <select name="priority">
+                        <option value="low">Низкий</option>
+                        <option value="medium" selected>Средний</option>
+                        <option value="high">Высокий</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="add-button">
+                + Добавить задачу
+            </button>
+        </form>
+    </section>
+
+    <section class="panel">
+        <h2>Мои задачи</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% if tasks %}
+            <div class="task-list">
+
+                {% for task in tasks %}
+                    <div class="task-card {% if task.completed %}completed{% endif %}">
+
+                        <div class="task-info">
+                            <h3>{{ task.title }}</h3>
+
+                            {% if task.description %}
+                                <p>{{ task.description }}</p>
+                            {% endif %}
+
+                            <div class="task-meta">
+                                {% if task.due_date %}
+                                    <span>📅 {{ task.due_date }}</span>
+                                {% endif %}
+
+                                <span class="priority {{ task.priority }}">
+                                    {{ {
+                                        'high': 'Высокий',
+                                        'medium': 'Средний',
+                                        'low': 'Низкий'
+                                    }[task.priority] }}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="task-actions">
+
+                            {% if not task.completed %}
+                                <form action="{{ url_for('main.finish_task', task_id=task.id) }}"
+                                      method="POST">
+                                    <button class="complete-button" type="submit">
+                                        ✓
+                                    </button>
+                                </form>
+                            {% else %}
+                                <span class="done-label">Выполнено ✓</span>
+                            {% endif %}
+
+                            <form action="{{ url_for('main.remove_task', task_id=task.id) }}"
+                                  method="POST">
+                                <button class="delete-button" type="submit">
+                                    ✕
+                                </button>
+                            </form>
+
+                        </div>
+                    </div>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <span>📝</span>
+                <p>Пока нет задач. Добавь свою первую задачу!</p>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="panel">
+        <h2>План на сегодня</h2>
+
+        {% if daily_plan %}
+            {% for task in daily_plan %}
+                <div class="plan-item">
+                    <span>•</span>
+                    <div>
+                        <strong>{{ task.title }}</strong>
+                        <small>{{ task.priority }}</small>
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty-text">На сегодня задач нет. Можно немного отдохнуть!</p>
+        {% endif %}
+    </section>
+
+    <footer>
+        Planly © 2026 · Планируй с удовольствием
+    </footer>
+
+</div>
+
+</body>
+</html>
