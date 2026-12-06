@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Редактирование задачи — Planly</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div>
+            <h1>Planly <span>✦</span></h1>
+            <p>Редактирование задачи</p>
+        </div>
+
+        <a href="{{ url_for('main.index') }}" class="back-link">
+            ← Назад
+        </a>
+    </header>
+
+    <section class="panel">
+        <h2>Изменить задачу</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Название</label>
+
+            <input
+                type="text"
+                name="title"
+                value="{{ task.title }}"
+                maxlength="120"
+                required
+            >
+
+            <label>Описание</label>
+
+            <textarea
+                name="description"
+                maxlength="1000"
+            >{{ task.description or '' }}</textarea>
+
+            <label>Дата выполнения</label>
+
+            <input
+                type="date"
+                name="due_date"
+                value="{{ task.due_date or '' }}"
+            >
+
+            <label>Приоритет</label>
+
+            <select name="priority">
+
+                <option value="low"
+                    {% if task.priority == 'low' %}selected{% endif %}>
+                    Низкий
+                </option>
+
+                <option value="medium"
+                    {% if task.priority == 'medium' %}selected{% endif %}>
+                    Средний
+                </option>
+
+                <option value="high"
+                    {% if task.priority == 'high' %}selected{% endif %}>
+                    Высокий
+                </option>
+
+            </select>
+
+            <label>Категория</label>
+
+            <select name="category">
+
+                <option value="personal"
+                    {% if task.category == 'personal' %}selected{% endif %}>
+                    Личное
+                </option>
+
+                <option value="work"
+                    {% if task.category == 'work' %}selected{% endif %}>
+                    Работа
+                </option>
+
+                <option value="study"
+                    {% if task.category == 'study' %}selected{% endif %}>
+                    Учёба
+                </option>
+
+                <option value="shopping"
+                    {% if task.category == 'shopping' %}selected{% endif %}>
+                    Покупки
+                </option>
+
+            </select>
+
+            <button type="submit" class="add-button">
+                Сохранить изменения
+            </button>
+
+        </form>
+    </section>
+
+</div>
+
+</body>
+</html>

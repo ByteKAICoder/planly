@@ -16,6 +16,8 @@ body {
     margin: 0 auto;
 }
 
+/* Шапка */
+
 .header {
     display: flex;
     justify-content: space-between;
@@ -55,6 +57,8 @@ body {
     color: #85849a;
 }
 
+/* Статистика */
+
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -81,6 +85,8 @@ body {
     color: #6754d8;
 }
 
+/* Общие панели */
+
 .panel {
     background: white;
     padding: 25px;
@@ -94,7 +100,11 @@ body {
     margin-bottom: 20px;
 }
 
-input, textarea, select {
+/* Формы */
+
+input,
+textarea,
+select {
     width: 100%;
     padding: 13px;
     border: 1px solid #e6e5ef;
@@ -122,6 +132,8 @@ label {
     gap: 15px;
 }
 
+/* Кнопки */
+
 .add-button {
     width: 100%;
     padding: 14px;
@@ -137,6 +149,8 @@ label {
 .add-button:hover {
     background: #5442c0;
 }
+
+/* Задачи */
 
 .task-list {
     display: flex;
@@ -223,6 +237,8 @@ label {
     font-size: 12px;
 }
 
+/* Пустое состояние */
+
 .empty-state {
     text-align: center;
     padding: 25px;
@@ -241,6 +257,8 @@ label {
     color: #85849a;
     font-size: 14px;
 }
+
+/* План на день */
 
 .plan-item {
     display: flex;
@@ -264,6 +282,8 @@ label {
     color: #85849a;
 }
 
+/* Уведомления */
+
 .message {
     padding: 12px;
     margin-bottom: 15px;
@@ -281,12 +301,193 @@ label {
     color: #c64b4b;
 }
 
+/* Редактирование задач */
+
+.edit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: #efedff;
+    color: #6754d8;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.edit-button:hover {
+    background: #ded9ff;
+}
+
+.back-link {
+    color: #6754d8;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+/* Поиск и фильтрация */
+
+.reset-link {
+    display: inline-block;
+    margin-top: 14px;
+    color: #6754d8;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.reset-link:hover {
+    text-decoration: underline;
+}
+
+/* Категории */
+
+.category {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 20px;
+    background: #f0efff;
+    color: #6754d8;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.category.work {
+    background: #e9f1ff;
+    color: #4774bc;
+}
+
+.category.study {
+    background: #fff3df;
+    color: #b98229;
+}
+
+.category.shopping {
+    background: #e4f6ed;
+    color: #29956a;
+}
+
+.category.personal {
+    background: #f0efff;
+    color: #6754d8;
+}
+
+/* Календарь */
+
+.calendar-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.calendar-arrow {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #efedff;
+    color: #6754d8;
+    text-decoration: none;
+    font-size: 23px;
+}
+
+.calendar-arrow:hover {
+    background: #ded9ff;
+}
+
+.calendar-current {
+    text-align: center;
+}
+
+.calendar-current strong,
+.calendar-current span {
+    display: block;
+}
+
+.calendar-current strong {
+    font-size: 19px;
+}
+
+.calendar-current span {
+    font-size: 12px;
+    color: #85849a;
+    margin-top: 5px;
+}
+
+.calendar-picker {
+    margin-bottom: 25px;
+}
+
+.calendar-tasks h3 {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.calendar-task {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #f0eff5;
+}
+
+.calendar-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.calendar-dot.high {
+    background: #e05e68;
+}
+
+.calendar-dot.medium {
+    background: #d99a37;
+}
+
+.calendar-dot.low {
+    background: #4aab86;
+}
+
+.calendar-task-info {
+    flex: 1;
+}
+
+.calendar-task-info strong,
+.calendar-task-info small {
+    display: block;
+}
+
+.calendar-task-info strong {
+    font-size: 14px;
+}
+
+.calendar-task-info small {
+    color: #85849a;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* Подвал */
+
 footer {
     text-align: center;
     padding: 20px;
     color: #aaa;
     font-size: 13px;
 }
+
+/* Адаптация для мобильных устройств */
 
 @media (max-width: 600px) {
     body {
@@ -312,5 +513,17 @@ footer {
 
     .panel {
         padding: 18px;
+    }
+
+    .task-card {
+        align-items: flex-start;
+    }
+
+    .task-actions {
+        flex-wrap: wrap;
+    }
+
+    .calendar-navigation {
+        gap: 10px;
     }
 }
