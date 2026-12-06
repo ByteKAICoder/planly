@@ -1,0 +1,37 @@
+name: Quality CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  quality:
+    name: Проверка качества Planly
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v4
+
+      - name: Установка Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установка зависимостей
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Проверка синтаксиса Python
+        run: |
+          python -m compileall -q app tests run.py
+          echo "Синтаксическая проверка пройдена"
+
+      - name: Запуск автоматических тестов
+        run: |
+          python -m pytest -v
